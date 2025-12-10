@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atharva Naik - Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        
+        /* Navigation */
+        nav {
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero .subtitle {
+            font-size: 24px;
+            color: #888888;
+            margin-bottom: 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: #ffffff;
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .about-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+        }
+        
+        .about-content h2 {
+            font-size: 48px;
+            margin-bottom: 24px;
+        }
+        
+        .about-content p {
+            color: #cccccc;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+        
+        /* Projects Section */
+        .projects {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        
+        .project-card {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .project-content {
+            padding: 30px;
+        }
+        
+        .project-content h3 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        
+        .project-content p {
+            color: #888888;
+            margin-bottom: 20px;
+        }
+        
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 6px 16px;
+            background-color: #2a2a2a;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #ffffff;
+        }
+        
+        /* Notion Section */
+        .notion-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .notion-box {
+            background-color: #1a1a1a;
+            padding: 60px;
+            border-radius: 12px;
+            margin-top: 40px;
+        }
+        
+        .notion-box h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .notion-box p {
+            color: #888888;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .notion-link {
+            display: inline-block;
+            padding: 16px 40px;
+            background-color: #ffffff;
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .contact h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .contact p {
+            color: #888888;
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .contact-email {
+            font-size: 32px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .social-links {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .social-links a {
+            color: #888888;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #ffffff;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #888888;
+            border-top: 1px solid #2a2a2a;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .about {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="container">
+        <div class="logo">YourName</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero container">
+        <h1>Hi, I'm Atharva Naik 👋</h1>
+        <p class="subtitle">A Product Manger delivering SaaS Enterprise Products from 0 to 1 | Driving Efficiency Gains Through Data-Driven Solutions |</p>
+        <a href="#work" class="cta-button">View My Work</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about container">
+        <div class="about-image"></div>
+        <div class="about-content">
+            <h2>About Me</h2>
+            <p>I build enterprise platforms that don't break when it matters most. As a Product Manager , I've spent years turning complex technical infrastructure into reliable B2B SaaS solutions. I specialize in the challenging space where API integrations, vendor coordination, and mission-critical uptime requirements meet real user needs.
+</p>
+            <p>When I'm not working, you can find me playing or watching football, reading mysteries, and learning new technologies.</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="work" class="projects container">
+        <h2 class="section-title">Selected Work</h2>
+        <div class="project-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3>SNITCH CLOTHING CLTV</h3>
+                    <p> Developed a data-backed growth playbook analyzing retention loops, customer segmentation, and LTV: CAC modeling. Created frameworks for reducing onboarding friction and improving conversion metrics .</p>
+                    <div class="project-tags">
+                        <span class="tag">Product Thinking</span>
+                        <span class="tag">User Research</span>
+                        <span class="tag">Product Sense</span>
+			<span class="tag">Product Analytics</span>
+			<span class="tag">Metrics</span>
+			<span class="tag">Wireframing & Feature Priroritization</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3>Growth Loops for Instagram 2</h3>
+                    <p>The goal is to turn research & understanding about the growth loops into:
+◦ Apply findings in Instagram to improve any 1 loop to drive future growth.  
+◦ What will be the Epics for the improved feature, and how will you prioritize them? 
+▪ Make sure to justify with a clear rationale coming from user research and/or product strategy
+• Prioritize the Epics using the RICE framework.</p>
+                    <div class="project-tags">
+                       <span class="tag">Product Thinking</span>
+                        <span class="tag">Problem Solving</span>
+                        <span class="tag">Data Analysis</span>
+			<span class="tag">Business Reporting</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3>Personalized Learning Recommendation System 3</h3>
+                    <p>Designed a personalized learning recommendation system for an online education platform like Coursera or edX. .</p>
+                    <div class="project-tags">
+                        <span class="tag">Mobile App</span>
+                        <span class="tag">iOS</span>
+                       <span class="tag">Problem Solving</span>
+                        <span class="tag">Market Research</span>
+                        <span class="tag">Product Management</span>
+			<span class="tag">User Flows</span>
+			<span class="tag">Metrics</span>
+			<span class="tag">Customer Journey Mapping</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-image"></div>
+                <div class="project-content">
+                    <h3>UI/ UX For a Fitness App</h3>
+                    <p>Created A fitness app that helps you work out, is engaging and personalized to help users achieve fitness progress and goals..</p>
+                    <div class="project-tags">
+                        <span class="tag">Web Design</span>
+                        <span class="tag">Animation</span>
+                        <span class="tag">CSS</span>
+			<span class="tag">Personas</span>
+                        <span class="tag">User Flow</span>
+                        <span class="tag">Empathy Mapping</span>
+			<span class="tag">Customer Journey Mapping</span>
+			<span class="tag">Product Sense</span>
+			<span class="tag">Wireframing </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notion Portfolio Section -->
+    <section class="notion-section container">
+        <h2 class="section-title">Full Portfolio</h2>
+        <div class="notion-box">
+            <h3>📚 My Complete Work on Notion</h3>
+            <p>Check out my full portfolio, case studies, and detailed project breakdowns on Notion</p>
+            <a href="https://smooth-belt-d5f.notion.site/Atharva-s-Portfolio-116e55c0c75980008e72f465ac74b4f4" class="notion-link" target="_blank">View Notion Portfolio →</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact container">
+        <h2>Let's Work Together</h2>
+        <p>Have a project in mind? Let's chat!</p>
+        <a href="mailto:naik.atharva710@gmail.com" class="contact-email">naik.atharva710@gmail.com</a>
+        
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/naiknatharva/" target="_blank">LinkedIn</a>
+           
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2024 Atharva Naik. Built with care.</p>
+        </div>
+    </footer>
+</body>
+</html>
